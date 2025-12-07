@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Acharya Nagarjuna University - Website</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- HEADER / HERO -->
+  <header class="header">
+    <nav>
+      <div class="logo">
+        <img src="images/logo.png" alt="University Logo" class="site-logo">
+      </div>
+
+      <!-- Accessible menu button for mobile -->
+      <button id="menu-btn" class="menu-btn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+
+      <!-- nav links -->
+      <div class="nav-links" id="nav-links" role="navigation" aria-label="Main navigation">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#anu">Acharya Nagarjuna University</a></li>
+          <li><a href="#campus">Campus</a></li>
+          <li><a href="#facilities">Facilities</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="text-box" id="home">
+      <h1>Welcome to Acharya Nagarjuna University</h1>
+      <p>High-quality programs and a thriving campus community — designed to help you succeed.</p>
+      <a href="#about" class="hero-btn">About the University</a>
+    </div>
+  </header>
+
+<!-- NOTIFICATIONS SECTION (NEW: scrolling banner + list) -->
+<section class="notifications-section" id="notifications" aria-labelledby="notify-heading">
+  <div class="notify-wrap">
+    <h2 class="notify-title" id="notify-heading">Latest Notifications</h2>
+
+    <!-- High-visibility alert banner (first / most recent item) -->
+    <div class="alert-banner" role="region" aria-live="polite" aria-atomic="true">
+      <div class="alert-left">
+        <span class="alert-badge">NOTICE</span>
+      </div>
+
+      <!-- Scrolling area: JS animates the inner track -->
+      <div class="alert-scroller" id="alert-scroller" tabindex="0" aria-label="Latest notifications">
+        <div class="scroller-inner" id="scroller-inner" aria-hidden="false"></div>
+      </div>
+
+      <div class="alert-controls" aria-hidden="true">
+        <button id="notif-prev" class="btn btn-ghost" aria-label="Previous notification" title="Previous">‹</button>
+        <button id="notif-next" class="btn btn-ghost" aria-label="Next notification" title="Next">›</button>
+      </div>
+
+      <button id="alert-close" class="btn btn-ghost" aria-label="Hide notifications" title="Hide">✕</button>
+    </div>
+
+    <!-- Expanded list for mobile / when banner closed -->
+    <div class="notify-list" id="notification-list" aria-live="polite" aria-atomic="true" hidden>
+      <!-- JS will inject detailed cards for mobile or expanded view -->
+    </div>
+  </div>
+</section>
+
+
+
+
+  <!-- NEW MODERN ABOUT SECTION (REPLACED) -->
+  <section class="about-modern" id="about" aria-labelledby="about-heading">
+    <div class="container">
+      <div class="about-grid">
+        <!-- left content -->
+        <div class="about-card">
+          <div class="kicker"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span>About ANU</span></div>
+
+          <h2 id="about-heading">Acharya Nagarjuna University</h2>
+          <p class="lead">
+            Established in <strong>1976</strong>, Acharya Nagarjuna University is committed to academic excellence,
+            research and inclusive student development. Located on NH-16 between Vijayawada and Guntur, our campus
+            blends heritage with modern facilities.
+          </p>
+
+          <div class="mission-vision">
+            <article class="mv">
+              <h3>Our Mission</h3>
+              <p>To generate and disseminate knowledge that enlightens minds and empowers communities.</p>
+            </article>
+            <article class="mv">
+              <h3>Our Vision</h3>
+              <p>To be a centre of excellence producing leaders, thinkers and innovators for society.</p>
+            </article>
+          </div>
+
+          <ul class="stats" aria-hidden="false">
+            <li>
+              <span class="num">68</span>
+              <span class="label">UG &amp; PG Programs</span>
+            </li>
+            <li>
+              <span class="num">48</span>
+              <span class="label">Research Disciplines</span>
+            </li>
+            <li>
+              <span class="num">5k+</span>
+              <span class="label">Students on Campus</span>
+            </li>
+          </ul>
+
+          <div class="about-actions">
+            <a href="#anu" class="btn btn-primary">Explore Campus</a>
+            <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+          </div>
+        </div>
+
+        <!-- right image -->
+        <figure class="about-media" aria-hidden="false">
+          <img src="images/anu-statue.jpg" alt="Statue on ANU campus" loading="lazy">
+          <figcaption>
+            <strong>Nagarjuna Statue</strong>
+            <span>— symbol of wisdom and learning</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- optional timeline / highlighted quote -->
+      <div class="about-extra">
+        <blockquote>
+          “Named after Acharya Nagarjuna, our university honours a legacy of deep thought and service to knowledge.”
+        </blockquote>
+
+        <div class="timeline">
+          <div class="point">
+            <span class="year">1976</span>
+            <p>University inaugurated on 11 September by then President of India.</p>
+          </div>
+          <div class="point">
+            <span class="year">2001</span>
+            <p>Celebrated Silver Jubilee — expansion of programs and research.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANU — RENOVATED SECTION (details / summary cards, no flip) -->
+  <section class="anu-modern anu-modern--details" id="anu" aria-labelledby="anu-heading">
+    <div class="anu-wrap">
+      <header class="anu-header">
+        <h2 id="anu-heading">Acharya Nagarjuna University</h2>
+        <p class="anu-subtitle">NH16, Nagarjuna Nagar, Guntur, Andhra Pradesh 522510</p>
+      </header>
+
+      <div class="anu-cards-details">
+        <!-- Vision -->
+        <details class="detail-card" open>
+          <summary class="detail-summary">
+            <span class="card-badge"><i class="fa-solid fa-eye"></i></span>
+            <div class="summary-text">
+              <strong>Vision</strong>
+              <span class="summary-excerpt">To generate sources of knowledge that dispel ignorance and establish truth.</span>
+            </div>
+            <span class="chev" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span>
+          </summary>
+          <div class="detail-panel">
+            <h4>Our Long-Term Vision</h4>
+            <p>To be a leader in interdisciplinary research and inclusive education, producing ethically grounded professionals and critical thinkers.</p>
+            <ul class="panel-list">
+              <li>Research-led teaching</li>
+              <li>Community engagement</li>
+              <li>Global partnerships</li>
+            </ul>
+          </div>
+        </details>
+
+        <!-- Mission -->
+        <details class="detail-card">
+          <summary class="detail-summary">
+            <span class="card-badge"><i class="fa-solid fa-bullseye"></i></span>
+            <div class="summary-text">
+              <strong>Mission</strong>
+              <span class="summary-excerpt">To provide high-quality education, foster research, and empower students for societal contribution.</span>
+            </div>
+            <span class="chev" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span>
+          </summary>
+          <div class="detail-panel">
+            <h4>Key Mission Areas</h4>
+            <p>Teaching excellence, research innovation and student-centric support systems.</p>
+            <ul class="panel-list">
+              <li>New course development</li>
+              <li>Industry collaborations</li>
+              <li>Student wellbeing & placements</li>
+            </ul>
+          </div>
+        </details>
+
+        <!-- Organization -->
+        <details class="detail-card">
+          <summary class="detail-summary">
+            <span class="card-badge"><i class="fa-solid fa-sitemap"></i></span>
+            <div class="summary-text">
+              <strong>Organization</strong>
+              <span class="summary-excerpt">Transparent governance and a structure that supports academic freedom and accountability.</span>
+            </div>
+            <span class="chev" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span>
+          </summary>
+          <div class="detail-panel">
+            <h4>Organization & Structure</h4>
+            <p>The University operates through campus colleges, departments, and administrative cells focused on quality assurance.</p>
+            <ul class="panel-list">
+              <li>University Senate & Councils</li>
+              <li>Academic & Administrative offices</li>
+              <li>Quality assurance cell (IQAC)</li>
+            </ul>
+          </div>
+        </details>
+
+        <!-- Campus & Facilities -->
+        <details class="detail-card detail-card--large">
+          <summary class="detail-summary">
+            <span class="card-badge"><i class="fa-solid fa-building"></i></span>
+            <div class="summary-text">
+              <strong>Campus & Facilities</strong>
+              <span class="summary-excerpt">A green 300-acre campus with modern labs, library, sports, and residential facilities.</span>
+            </div>
+            <span class="chev" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span>
+          </summary>
+          <div class="detail-panel">
+            <h4>Campus Highlights</h4>
+            <p>Library, research labs, auditoriums, sports complex, and student services — designed to support growth.</p>
+            <ul class="panel-list">
+              <li>Extensive library & e-resources</li>
+              <li>Advanced laboratories & workshops</li>
+              <li>Sports, health center & hostels</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="anu-cta">
+        <a class="btn btn-primary" href="#contact">Contact Admissions</a>
+        <a class="btn btn-ghost" href="#about">Read History</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAMPUS (Overview first, then image tiles) -->
+  <section class="campus" id="campus" aria-labelledby="campus-top-heading">
+    <div class="campus-top" role="region" aria-labelledby="campus-top-heading">
+      <h2 id="campus-top-heading" class="campus-top-title">Campus Overview</h2>
+      <p class="campus-top-sub">
+        A vibrant campus offering students an environment filled with learning, culture, and modern facilities.
+      </p>
+    </div>
+
+    <div class="campus-info-block" aria-hidden="false">
+      <div class="campus-info-container">
+
+        <div class="campus-info-grid">
+
+          <div class="campus-info-card">
+            <h3>Library</h3>
+            <p>A well-equipped modern library with thousands of books, journals, and digital resources.</p>
+          </div>
+
+          <div class="campus-info-card">
+            <h3>Laboratories</h3>
+            <p>State-of-the-art labs supporting research, innovation, and hands-on learning.</p>
+          </div>
+
+          <div class="campus-info-card">
+            <h3>Auditorium</h3>
+            <p>An advanced auditorium for seminars, workshops, cultural events, and student activities.</p>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+
+  <section class="campus-tiles" aria-labelledby="campus-life-heading" style="margin-top:28px;">
+    <h2 id="campus-life-heading" style="position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden;">Campus Life Tiles</h2>
+    <div class="row" style="width:80%; margin: 20px auto 60px auto;">
+      <div class="campus-col" style="background-image: url('images/library.jpg'); background-size: cover; background-position: center;">
+        <div class="layer" aria-hidden="true"><h3 aria-hidden="true">Library</h3></div>
+      </div>
+      <div class="campus-col"  style="background-image: url('images/labs.jpg'); background-size: cover; background-position: center;">
+        <div class="layer" aria-hidden="true"><h3 aria-hidden="true">Labs</h3></div>
+      </div>
+      <div class="campus-col" style="background-image: url('images/auditorium.jpg'); background-size: cover; background-position: center;">
+        <div class="layer" aria-hidden="true"><h3 aria-hidden="true">Auditorium</h3></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- RESULTS SECTION -->
+<section class="results-section" id="results">
+  <div class="results-wrap">
+    <h2 class="results-title">Student Results</h2>
+    <p class="results-sub">Latest academic performance updates</p>
+
+    <div class="results-table-container">
+
+<div class="results-search" style="margin-bottom:14px;">
+  <input id="studentIdInput" placeholder="Enter Student ID" style="padding:8px;border-radius:6px;border:1px solid rgba(11,47,58,0.06);width:220px;">
+  <button id="loadResults" class="btn btn-primary" style="margin-left:8px;padding:8px 12px;">Load Results</button>
+</div>
+
+      <table class="results-table" id="resultsTable">
+        <thead>
+          <tr>
+            <th>Student</th>
+            <th>Subject</th>
+            <th>Score</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Dynamic results will be inserted here -->
+          <tr><td colspan="4" class="results-empty">Loading results...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+  <!-- FACILITIES -->
+  <section class="facility" id="facilities" aria-labelledby="facilities-heading">
+    <h2 id="facilities-heading" style="color:#222; text-align:center;">Facilities</h2>
+    <div class="row" style="width:80%; margin: 20px auto 60px auto;">
+      <div class="facility-col">
+         <div class="layer" aria-hidden="true"><h3 aria-hidden="true">Cafeteria</h3></div>
+         <img src="images/cafeteria.jpg" alt="ANU Cafeteria serving area" style="width:100%; border-radius:10px; margin-bottom:10px;">
+        <h3> Cafeteria</h3>
+        <p>Fresh meals and a place to relax between classes.</p>
+      </div>
+      <div class="facility-col">
+         <div class="layer" aria-hidden="true"><h3 aria-hidden="true">Sports Complex</h3></div>
+         <img src="images/sports.jpg" alt="Sports Complex with courts" style="width:100%; border-radius:10px; margin-bottom:10px;">
+        <h3>Sports Complex</h3>
+        <p>Indoor and outdoor courts, coaching and fitness programs.</p>
+      </div>
+      <div class="facility-col">
+         <div class="layer" aria-hidden="true"><h3 aria-hidden="true">Student Services</h3></div>
+         <img src="images/student-services.jpg" alt="Student services desk" style="width:100%; border-radius:10px; margin-bottom:10px;">
+        <h3>Student Services</h3>
+        <p>Career counseling, placement support and student clubs.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT — MODERN RENOVATION (REPLACED) -->
+  <section class="contact-modern" id="contact" aria-labelledby="contact-heading">
+    <div class="contact-wrap">
+      <header class="contact-header">
+        <h2 id="contact-heading">Get in touch</h2>
+        <p class="contact-sub">We're here to help — reach Admissions or the Help Center using the options below.</p>
+      </header>
+
+      <div class="contact-grid">
+        <!-- left: contact info -->
+        <div class="contact-info">
+          <div class="info-intro">
+            <h3>Contact Details</h3>
+            <p>Reach us by phone, email, or visit the university campus at the address below.</p>
+          </div>
+
+          <div class="info-cards">
+            <div class="info-card">
+              <span class="icon"><i class="fa-solid fa-phone"></i></span>
+              <div class="info-body">
+                <p class="info-title">Phone</p>
+                <p class="info-main">0863-234 6118<br>0863-234 6171</p>
+              </div>
+            </div>
+
+            <div class="info-card">
+              <span class="icon"><i class="fa-regular fa-envelope"></i></span>
+              <div class="info-body">
+                <p="info-title">Email</p>
+                <p class="info-main">helpcenter@anu.ac.in</p>
+              </div>
+            </div>
+
+            <div class="info-card">
+              <span class="icon"><i class="fa-solid fa-location-dot"></i></span>
+              <div class="info-body">
+                <p class="info-title">Address</p>
+                <p class="info-main">ACHARYA NAGARJUNA UNIVERSITY,<br>NH16, Nagarjuna Nagar, Guntur, Andhra Pradesh 522510</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="small-cta">
+            <a class="btn btn-outline" href="tel:08632346118"><i class="fa-solid fa-phone"></i> Call Admissions</a>
+            <a class="btn btn-outline" href="mailto:helpcenter@anu.ac.in"><i class="fa-regular fa-envelope"></i> Email Help</a>
+          </div>
+        </div>
+
+        <!-- right: form + map -->
+        <div class="contact-panel">
+          <div class="panel-head">
+            <h3>Send a message</h3>
+            <p class="muted">Fill the form and we'll get back to you within 2 business days.</p>
+          </div>
+
+          <form class="contact-form" action="#" method="post" novalidate>
+            <div class="form-row">
+              <label for="name">Full name</label>
+              <input id="name" name="name" type="text" placeholder="Your name" required>
+            </div>
+
+            <div class="form-row">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="you@example.com" required>
+            </div>
+
+            <div class="form-row">
+              <label for="subject">Subject</label>
+              <input id="subject" name="subject" type="text" placeholder="Reason for contact" required>
+            </div>
+
+            <div class="form-row">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5" placeholder="Write your message here..." required></textarea>
+            </div>
+
+            <div class="form-row form-actions">
+              <button type="submit" class="btn btn-primary">Send Message</button>
+              <button type="reset" class="btn btn-ghost">Reset</button>
+            </div>
+          </form>
+
+          <div class="map-placeholder" aria-hidden="true">
+            <div class="map-inner">
+              <i class="fa-solid fa-location-dot map-pin"></i>
+              <p>ANU Campus (approx.)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-footnote">
+        <p>Need urgent help? Call <strong>0863-234 6118</strong> or <strong>0863-234 6171</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p style="margin:0;">&copy; <span id="year"></span> Acharya Nagarjuna University. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    (function () {
+      const menuBtn = document.getElementById('menu-btn');
+      const navLinks = document.getElementById('nav-links');
+
+      function setAriaExpanded(value) {
+        menuBtn.setAttribute('aria-expanded', value ? 'true' : 'false');
+      }
+
+      // Toggle nav on button click
+      menuBtn.addEventListener('click', function (e) {
+        const isOpen = navLinks.classList.toggle('open');
+        setAriaExpanded(isOpen);
+      });
+
+      // Close menu when a nav link is clicked (helpful on mobile)
+      navLinks.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', () => {
+          if (navLinks.classList.contains('open')) {
+            navLinks.classList.remove('open');
+            setAriaExpanded(false);
+          }
+        });
+      });
+
+      // Ensure menu state resets on window resize (desktop)
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 1000 && navLinks.classList.contains('open')) {
+          navLinks.classList.remove('open');
+          setAriaExpanded(false);
+        }
+      });
+    })();
+
+    // set current year in footer
+    (function () {
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+  </script>
+
+ <script src="app.js"></script>
+
+
+
+</body>
+</html>
